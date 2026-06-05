@@ -1,0 +1,16 @@
+# pnpm workspace files (not needed by npm users)
+pnpm-workspace.yaml
+pnpm-lock.yaml
+
+# Source & dev files
+src/
+tests/
+examples/
+tsup.config.ts
+tsconfig*.json
+vitest.config.ts
+Dockerfile
+*.map
+
+# Node modules
+node_modules/

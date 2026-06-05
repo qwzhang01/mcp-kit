@@ -1,0 +1,13 @@
+app:
+  name: hello-world
+  version: "0.1.0"
+
+server:
+  transports:
+    - type: stdio
+
+tools:
+  - class: io.mcpkit.examples.hello.EchoTool
+    methods:
+      - echo
+      - greet

@@ -1,0 +1,34 @@
+# mcp.yaml — Full configuration example for ts-order-service
+#
+# Demonstrates the complete mcp.yaml schema supported by @mcp-kit/core:
+#   - app: service name and version
+#   - server: transport configuration
+#   - tools: class-based and function-based tool registration
+#   - middleware: automatic middleware instantiation
+#   - container: IoC container component registration
+#
+# Usage: McpApplication.fromConfig("mcp.yaml")
+
+app:
+  name: order-service
+  version: "1.0.0"
+
+server:
+  transports:
+    - stdio
+
+# Tool registration via class decorator (@McpTools)
+# Format: "./path/to/compiled.js#ExportName"
+tools:
+  - class: "./dist/tools/order.tools.js#OrderTools"
+  # Alternatively, register individual function tools:
+  # - function: "./dist/tools/get-order.tool.js#getOrder"
+  # - function: "./dist/tools/list-orders.tool.js#listOrders"
+
+# Middleware registration (instantiated with no-arg constructor)
+middleware:
+  - class: "./dist/middleware/audit.middleware.js#AuditMiddleware"
+
+# IoC container component registration
+container:
+  - class: "./dist/repositories/order.repository.js#OrderRepository"

@@ -1,0 +1,16 @@
+app:
+  name: ts-web-crawler
+  version: "0.1.0"
+  description: "Web crawler MCP server - crawl pages and search content"
+
+server:
+  transport: stdio
+
+browser:
+  poolSize: 2
+  userAgent: "Mozilla/5.0 (compatible; mcp-kit-crawler/1.0)"
+  delayRange: [500, 1500]
+
+db:
+  driver: sqlite
+  url: "file:./crawler.db"

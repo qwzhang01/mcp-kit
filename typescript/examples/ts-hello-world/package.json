@@ -1,0 +1,23 @@
+{
+  "name": "ts-hello-world",
+  "version": "0.1.0",
+  "description": "Minimal mcp-kit TypeScript example",
+  "type": "module",
+  "main": "./src/index.ts",
+  "scripts": {
+    "start": "node --loader ts-node/esm src/index.ts",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@mcp-kit/core": "file:../../",
+    "reflect-metadata": "^0.2.2",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.3"
+  }
+}

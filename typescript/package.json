@@ -1,0 +1,110 @@
+{
+  "name": "@mcp-kit/core",
+  "version": "0.1.0",
+  "description": "TypeScript framework for building MCP servers with decorators, middleware, and testing toolkit",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "llm",
+    "ai",
+    "tool",
+    "decorator",
+    "middleware",
+    "typescript"
+  ],
+  "author": "mcp-kit contributors",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/avin-kit/mcp-kit.git",
+    "directory": "typescript"
+  },
+  "homepage": "https://github.com/avin-kit/mcp-kit/tree/main/typescript#readme",
+  "type": "module",
+  "bin": {
+    "mcp-kit": "./dist/cli/index.js"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./cli": {
+      "types": "./dist/cli/index.d.ts",
+      "import": "./dist/cli/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "prepublishOnly": "npm run build && npm test",
+    "link:local": "npm run build && npm link",
+    "unlink:local": "npm unlink -g @mcp-kit/core"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.10.2",
+    "chokidar": "^3.6.0",
+    "commander": "^12.1.0",
+    "inquirer": "^9.3.8",
+    "js-yaml": "^4.1.0",
+    "reflect-metadata": "^0.2.2",
+    "zod": "^3.24.0",
+    "zod-to-json-schema": "^3.24.1"
+  },
+  "peerDependencies": {
+    "@qdrant/js-client-rest": "^1.9.0",
+    "amqplib": "^0.10.4",
+    "ioredis": "^5.3.2",
+    "kafkajs": "^2.2.4",
+    "mysql2": "^3.9.0",
+    "openai": "^4.47.1",
+    "pg": "^8.11.5",
+    "playwright-core": "^1.44.0",
+    "prom-client": "^15.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@qdrant/js-client-rest": { "optional": true },
+    "amqplib": { "optional": true },
+    "ioredis": { "optional": true },
+    "kafkajs": { "optional": true },
+    "mysql2": { "optional": true },
+    "openai": { "optional": true },
+    "pg": { "optional": true },
+    "playwright-core": { "optional": true },
+    "prom-client": { "optional": true }
+  },
+  "devDependencies": {
+    "@swc-node/register": "^1.11.1",
+    "@swc/core": "^1.15.32",
+    "@types/amqplib": "^0.10.5",
+    "@types/inquirer": "^9.0.9",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.11.6",
+    "@vitest/coverage-v8": "^3.1.3",
+    "mysql2": "^3.9.0",
+    "prom-client": "^15.0.0",
+    "tsup": "^8.4.0",
+    "typescript": "^5.8.3",
+    "unplugin-swc": "^1.5.9",
+    "vitest": "^3.1.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

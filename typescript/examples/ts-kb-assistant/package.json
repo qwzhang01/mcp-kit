@@ -1,0 +1,19 @@
+{
+  "name": "ts-kb-assistant",
+  "version": "0.1.0",
+  "description": "Knowledge base assistant MCP server using VectorIntegration + LLMIntegration",
+  "type": "module",
+  "scripts": {
+    "start": "node --import @swc-node/register/esm-register src/index.ts",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@mcp-kit/core": "file:../../"
+  },
+  "devDependencies": {
+    "@swc-node/register": "^1.11.1",
+    "@swc/core": "^1.15.32",
+    "@types/node": "^22.0.0",
+    "vitest": "^3.1.3"
+  }
+}
